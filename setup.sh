@@ -1,4 +1,4 @@
-echo "Dummy setup start..."
+echo "Setup start..."
 echo ""
 
 # show basic stats
@@ -9,6 +9,19 @@ echo ""
 echo "pwd:"
 pwd
 echo ""
+
+# More inspo here: https://github.com/jerabaul29/setups/blob/main/main_setup.sh
+
+# ----------------------------------------
+# guard against re-running the setup on a machine where it has already been run
+SETUP_MARKER_FILE="$HOME/.setup_is_run"
+
+if [ -f "$SETUP_MARKER_FILE" ]; then
+    echo "ERROR: ${SETUP_MARKER_FILE} already exists; this setup has already been run on this machine. Aborting." >&2
+    exit 1
+fi
+
+# ----------------------------------------
 
 echo "install nvm, node, copilot cli"
 echo "--- nvm"
@@ -29,4 +42,7 @@ echo ""
 #   touch $HOME/some_location/myfile
 #   echo "writing" >> $HOME/some_location/myfile
 
-echo "... dummy setup end"
+# mark this setup as having been run on this machine, to guard against accidental re-runs
+touch "$SETUP_MARKER_FILE"
+
+echo "... setup end"
